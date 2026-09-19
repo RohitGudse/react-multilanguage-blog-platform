@@ -1,12 +1,21 @@
 import React from "react";
 
-const BlogStats = ({ totalPosts, totalViews }) => {
+const BlogStats = ({ totalPosts = 0, totalViews = 0 }) => {
+  const stats = [
+    { label: "Total Posts", value: totalPosts },
+    { label: "Total Views", value: totalViews },
+  ];
+
   return (
-    <div>
+    <section>
       <h3>Blog Statistics</h3>
-      <p>Total Posts: {totalPosts}</p>
-      <p>Total Views: {totalViews}</p>
-    </div>
+
+      {stats.map(({ label, value }) => (
+        <p key={label}>
+          {label}: {value}
+        </p>
+      ))}
+    </section>
   );
 };
 
